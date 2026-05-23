@@ -1,0 +1,397 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  .site { font-family: 'Lato', sans-serif; color: var(--color-text-primary); background: var(--color-background-primary); }
+
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem; border-bottom: 0.5px solid var(--color-border-tertiary);
+    position: sticky; top: 0; background: var(--color-background-primary); z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+  .nav-logo span { color: #8B6914; }
+  .nav-links { display: flex; gap: 1.5rem; font-size: 13px; letter-spacing: 0.5px; color: var(--color-text-secondary); }
+  .nav-links a { text-decoration: none; color: inherit; cursor: pointer; transition: color 0.2s; }
+  .nav-links a:hover { color: #8B6914; }
+  .nav-cta { background: #8B6914; color: #fff; border: none; padding: 8px 18px; border-radius: 4px; font-size: 13px; cursor: pointer; font-family: 'Lato', sans-serif; letter-spacing: 0.5px; }
+
+  .hero {
+    position: relative; height: 480px; overflow: hidden; display: flex; align-items: flex-end;
+    background: linear-gradient(160deg, #1a1209 0%, #3b2a0e 60%, #1a1209 100%);
+  }
+  .hero-img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45;
+  }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,10,0,0.85) 0%, rgba(15,10,0,0.2) 60%); }
+  .hero-content { position: relative; z-index: 2; padding: 2.5rem 2rem; width: 100%; }
+  .hero-badge { display: inline-block; background: #8B6914; color: #fff; font-size: 10px; letter-spacing: 2px; padding: 4px 10px; border-radius: 2px; margin-bottom: 0.75rem; text-transform: uppercase; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 0.5rem; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.65); font-weight: 300; margin-bottom: 1.25rem; }
+  .hero-search { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-search select, .hero-search input {
+    padding: 8px 12px; border: 0.5px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1);
+    color: #fff; border-radius: 4px; font-size: 13px; font-family: 'Lato', sans-serif; min-width: 120px;
+  }
+  .hero-search select option { color: #000; background: #fff; }
+  .hero-search button { background: #8B6914; color: #fff; border: none; padding: 8px 18px; border-radius: 4px; font-size: 13px; cursor: pointer; font-family: 'Lato', sans-serif; }
+
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .stat { padding: 1rem 1.5rem; border-right: 0.5px solid var(--color-border-tertiary); text-align: center; }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; color: #8B6914; }
+  .stat-label { font-size: 11px; color: var(--color-text-secondary); letter-spacing: 0.5px; margin-top: 2px; text-transform: uppercase; }
+
+  .section { padding: 2.5rem 2rem; }
+  .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; }
+  .section-line { width: 40px; height: 2px; background: #8B6914; margin-top: 6px; }
+  .see-all { font-size: 12px; color: #8B6914; cursor: pointer; letter-spacing: 0.5px; text-transform: uppercase; border: 0.5px solid #8B6914; padding: 5px 12px; border-radius: 2px; }
+
+  .tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); overflow: hidden; width: fit-content; }
+  .tab { padding: 7px 18px; font-size: 12px; cursor: pointer; letter-spacing: 0.5px; text-transform: uppercase; background: transparent; border: none; color: var(--color-text-secondary); font-family: 'Lato', sans-serif; transition: all 0.2s; }
+  .tab.active { background: #8B6914; color: #fff; }
+
+  .props-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .prop-card {
+    border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden;
+    background: var(--color-background-primary); cursor: pointer; transition: transform 0.2s;
+  }
+  .prop-card:hover { transform: translateY(-2px); }
+  .prop-img { width: 100%; height: 160px; object-fit: cover; display: block; }
+  .prop-img-placeholder {
+    width: 100%; height: 160px; display: flex; align-items: center; justify-content: center;
+    font-size: 36px; flex-direction: column; gap: 6px;
+  }
+  .prop-body { padding: 0.875rem; }
+  .prop-tag { display: inline-block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; margin-bottom: 6px; }
+  .tag-venta { background: #EAF3DE; color: #27500A; }
+  .tag-alquiler { background: #E6F1FB; color: #0C447C; }
+  .tag-terreno { background: #FAEEDA; color: #633806; }
+  .prop-name { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+  .prop-location { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 10px; }
+  .prop-location i { font-size: 13px; vertical-align: -1px; }
+  .prop-price { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #8B6914; }
+  .prop-features { display: flex; gap: 12px; margin-top: 8px; padding-top: 8px; border-top: 0.5px solid var(--color-border-tertiary); }
+  .feat { font-size: 11px; color: var(--color-text-secondary); display: flex; align-items: center; gap: 4px; }
+  .feat i { font-size: 14px; }
+
+  .featured-section { background: var(--color-background-secondary); padding: 2.5rem 2rem; }
+  .featured-card {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden;
+    background: var(--color-background-primary);
+  }
+  .featured-img-placeholder {
+    background: linear-gradient(135deg, #3b2a0e 0%, #8B6914 50%, #c9963f 100%);
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    gap: 8px; color: rgba(255,255,255,0.8); min-height: 280px; font-size: 48px;
+  }
+  .featured-body { padding: 1.5rem; display: flex; flex-direction: column; justify-content: center; }
+  .featured-badge { display: inline-block; background: #8B6914; color: #fff; font-size: 10px; letter-spacing: 2px; padding: 4px 10px; border-radius: 2px; margin-bottom: 1rem; text-transform: uppercase; }
+  .featured-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 0.5rem; }
+  .featured-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1rem; }
+  .featured-price { font-family: 'Playfair Display', serif; font-size: 26px; color: #8B6914; font-weight: 700; margin-bottom: 1rem; }
+  .featured-specs { display: flex; gap: 1.25rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .spec { text-align: center; }
+  .spec-val { font-size: 15px; font-weight: 600; }
+  .spec-lbl { font-size: 10px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .btn-primary { background: #8B6914; color: #fff; border: none; padding: 10px 22px; border-radius: 4px; font-size: 13px; cursor: pointer; font-family: 'Lato', sans-serif; }
+  .btn-secondary { background: transparent; color: #8B6914; border: 0.5px solid #8B6914; padding: 10px 22px; border-radius: 4px; font-size: 13px; cursor: pointer; font-family: 'Lato', sans-serif; margin-left: 8px; }
+
+  .zonas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+  .zona-card {
+    border-radius: var(--border-radius-lg); overflow: hidden; position: relative; cursor: pointer; height: 110px;
+    display: flex; align-items: flex-end;
+  }
+  .zona-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+  .zona-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%); }
+  .zona-info { position: relative; z-index: 2; padding: 0.75rem; }
+  .zona-name { color: #fff; font-size: 13px; font-weight: 600; font-family: 'Playfair Display', serif; }
+  .zona-count { color: rgba(255,255,255,0.7); font-size: 11px; }
+
+  .zona-1 { background: linear-gradient(135deg, #1a4a2e, #2d7a4a); }
+  .zona-2 { background: linear-gradient(135deg, #1a2a4a, #2d4a7a); }
+  .zona-3 { background: linear-gradient(135deg, #3b1a0e, #7a3a2a); }
+  .zona-4 { background: linear-gradient(135deg, #2a1a3b, #5a3a7a); }
+
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .service-card { padding: 1.25rem; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); background: var(--color-background-primary); }
+  .service-icon { font-size: 24px; color: #8B6914; margin-bottom: 0.75rem; }
+  .service-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 600; margin-bottom: 0.4rem; }
+  .service-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+
+  .contact-section { background: #1a1209; padding: 2.5rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .contact-left .ct-title { font-family: 'Playfair Display', serif; font-size: 22px; color: #fff; font-weight: 700; margin-bottom: 0.5rem; }
+  .contact-left .ct-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; }
+  .contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+  .contact-item i { font-size: 18px; color: #8B6914; }
+  .contact-item span { font-size: 13px; color: rgba(255,255,255,0.75); }
+  .form-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .form-input { flex: 1; background: rgba(255,255,255,0.08); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 4px; padding: 9px 12px; color: #fff; font-family: 'Lato', sans-serif; font-size: 13px; }
+  .form-input::placeholder { color: rgba(255,255,255,0.3); }
+  .form-textarea { width: 100%; background: rgba(255,255,255,0.08); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 4px; padding: 9px 12px; color: #fff; font-family: 'Lato', sans-serif; font-size: 13px; resize: vertical; min-height: 80px; margin-bottom: 8px; }
+  .form-textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-submit { background: #8B6914; color: #fff; border: none; padding: 10px 22px; border-radius: 4px; font-size: 13px; cursor: pointer; font-family: 'Lato', sans-serif; width: 100%; }
+
+  .footer { padding: 1rem 2rem; border-top: 0.5px solid var(--color-border-tertiary); display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; }
+  .footer-logo span { color: #8B6914; }
+  .footer-text { font-size: 11px; color: var(--color-text-secondary); }
+</style>
+
+<h2 class="sr-only">Boceto de sitio web para inmobiliaria de bienes raíces</h2>
+
+<div class="site">
+
+  <nav class="nav">
+    <div class="nav-logo">Grupo <span>Áureo</span> Bienes Raíces</div>
+    <div class="nav-links">
+      <a>Inicio</a><a>Propiedades</a><a>Terrenos</a><a>Casas</a><a>Nosotros</a><a>Contacto</a>
+    </div>
+    <button class="nav-cta">Consulta gratuita</button>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge">Costa Rica · Heredia · San José</span>
+      <div class="hero-title">Tu inversión ideal<br>te está esperando</div>
+      <div class="hero-sub">Terrenos, casas y locales comerciales en las mejores zonas del país</div>
+      <div class="hero-search">
+        <select>
+          <option>Tipo de propiedad</option>
+          <option>Casa</option><option>Terreno</option><option>Local comercial</option>
+        </select>
+        <select>
+          <option>Zona / Cantón</option>
+          <option>Heredia</option><option>San José</option><option>Alajuela</option>
+        </select>
+        <select>
+          <option>Precio máx.</option>
+          <option>$100,000</option><option>$250,000</option><option>$500,000</option>
+        </select>
+        <button><i class="ti ti-search"></i> Buscar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">148</div><div class="stat-label">Propiedades activas</div></div>
+    <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Años de experiencia</div></div>
+    <div class="stat"><div class="stat-num">830</div><div class="stat-label">Clientes satisfechos</div></div>
+    <div class="stat"><div class="stat-num">24</div><div class="stat-label">Agentes certificados</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div><div class="section-title">Propiedades destacadas</div><div class="section-line"></div></div>
+      <div class="see-all" onclick="sendPrompt('Muéstrame todas las propiedades disponibles')">Ver todas ↗</div>
+    </div>
+    <div class="tabs">
+      <div class="tab active">Todas</div>
+      <div class="tab">Casas</div>
+      <div class="tab">Terrenos</div>
+      <div class="tab">Comercial</div>
+    </div>
+    <div class="props-grid">
+
+      <div class="prop-card">
+        <div class="prop-img-placeholder" style="background: linear-gradient(135deg,#2d4a1e,#4a7a30);">🏡<span style="font-size:11px;color:rgba(255,255,255,0.7)">Foto del inmueble</span></div>
+        <div class="prop-body">
+          <span class="prop-tag tag-venta">En venta</span>
+          <div class="prop-name">Casa en condominio Rohrmoser</div>
+          <div class="prop-location"><i class="ti ti-map-pin" aria-hidden="true"></i> Heredia, San Pablo</div>
+          <div class="prop-price">$285,000</div>
+          <div class="prop-features">
+            <div class="feat"><i class="ti ti-bed" aria-hidden="true"></i> 3 hab.</div>
+            <div class="feat"><i class="ti ti-bath" aria-hidden="true"></i> 2 baños</div>
+            <div class="feat"><i class="ti ti-ruler" aria-hidden="true"></i> 180 m²</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-img-placeholder" style="background: linear-gradient(135deg,#3b2a0e,#8B6914);">🌳<span style="font-size:11px;color:rgba(255,255,255,0.7)">Foto del terreno</span></div>
+        <div class="prop-body">
+          <span class="prop-tag tag-terreno">Terreno</span>
+          <div class="prop-name">Lote con vista al volcán</div>
+          <div class="prop-location"><i class="ti ti-map-pin" aria-hidden="true"></i> Alajuela, Poás</div>
+          <div class="prop-price">$48,000</div>
+          <div class="prop-features">
+            <div class="feat"><i class="ti ti-ruler" aria-hidden="true"></i> 1,200 m²</div>
+            <div class="feat"><i class="ti ti-tree" aria-hidden="true"></i> Zona verde</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-img-placeholder" style="background: linear-gradient(135deg,#1a2a4a,#2d5a8a);">🏢<span style="font-size:11px;color:rgba(255,255,255,0.7)">Foto exterior</span></div>
+        <div class="prop-body">
+          <span class="prop-tag tag-alquiler">Alquiler</span>
+          <div class="prop-name">Local comercial Plaza Heredia</div>
+          <div class="prop-location"><i class="ti ti-map-pin" aria-hidden="true"></i> Heredia centro</div>
+          <div class="prop-price">$1,800/mes</div>
+          <div class="prop-features">
+            <div class="feat"><i class="ti ti-ruler" aria-hidden="true"></i> 90 m²</div>
+            <div class="feat"><i class="ti ti-car" aria-hidden="true"></i> 2 parqueos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-img-placeholder" style="background: linear-gradient(135deg,#2a1a3b,#6a3a8a);">🏠<span style="font-size:11px;color:rgba(255,255,255,0.7)">Foto del inmueble</span></div>
+        <div class="prop-body">
+          <span class="prop-tag tag-venta">En venta</span>
+          <div class="prop-name">Villa residencial Escazú</div>
+          <div class="prop-location"><i class="ti ti-map-pin" aria-hidden="true"></i> San José, Escazú</div>
+          <div class="prop-price">$520,000</div>
+          <div class="prop-features">
+            <div class="feat"><i class="ti ti-bed" aria-hidden="true"></i> 4 hab.</div>
+            <div class="feat"><i class="ti ti-bath" aria-hidden="true"></i> 3 baños</div>
+            <div class="feat"><i class="ti ti-ruler" aria-hidden="true"></i> 320 m²</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-img-placeholder" style="background: linear-gradient(135deg,#1a3b2a,#2a7a5a);">🌿<span style="font-size:11px;color:rgba(255,255,255,0.7)">Foto del terreno</span></div>
+        <div class="prop-body">
+          <span class="prop-tag tag-terreno">Terreno</span>
+          <div class="prop-name">Finca agrícola 5 hectáreas</div>
+          <div class="prop-location"><i class="ti ti-map-pin" aria-hidden="true"></i> Cartago, Paraíso</div>
+          <div class="prop-price">$95,000</div>
+          <div class="prop-features">
+            <div class="feat"><i class="ti ti-ruler" aria-hidden="true"></i> 50,000 m²</div>
+            <div class="feat"><i class="ti ti-droplet" aria-hidden="true"></i> Agua propia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-img-placeholder" style="background: linear-gradient(135deg,#3b1a1a,#8a3a2a);">🏡<span style="font-size:11px;color:rgba(255,255,255,0.7)">Foto del inmueble</span></div>
+        <div class="prop-body">
+          <span class="prop-tag tag-alquiler">Alquiler</span>
+          <div class="prop-name">Casa familiar Barva</div>
+          <div class="prop-location"><i class="ti ti-map-pin" aria-hidden="true"></i> Heredia, Barva</div>
+          <div class="prop-price">$900/mes</div>
+          <div class="prop-features">
+            <div class="feat"><i class="ti ti-bed" aria-hidden="true"></i> 3 hab.</div>
+            <div class="feat"><i class="ti ti-bath" aria-hidden="true"></i> 2 baños</div>
+            <div class="feat"><i class="ti ti-ruler" aria-hidden="true"></i> 140 m²</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="featured-section">
+    <div class="section-header">
+      <div><div class="section-title">Propiedad del mes</div><div class="section-line"></div></div>
+    </div>
+    <div class="featured-card">
+      <div class="featured-img-placeholder">🏰<br><span style="font-size:13px">Foto principal aquí</span></div>
+      <div class="featured-body">
+        <span class="featured-badge">Oferta exclusiva</span>
+        <div class="featured-title">Residencia Premium en Santa Bárbara</div>
+        <div class="featured-desc">Amplia residencia con jardines privados, piscina, cuarto de servicio y acabados de lujo en uno de los sectores más exclusivos de Heredia.</div>
+        <div class="featured-price">$780,000</div>
+        <div class="featured-specs">
+          <div class="spec"><div class="spec-val">5</div><div class="spec-lbl">Habitaciones</div></div>
+          <div class="spec"><div class="spec-val">4</div><div class="spec-lbl">Baños</div></div>
+          <div class="spec"><div class="spec-val">480</div><div class="spec-lbl">m² const.</div></div>
+          <div class="spec"><div class="spec-val">800</div><div class="spec-lbl">m² terreno</div></div>
+        </div>
+        <div>
+          <button class="btn-primary" onclick="sendPrompt('Quiero información sobre la residencia premium en Santa Bárbara')">Ver detalles</button>
+          <button class="btn-secondary">Agendar visita</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div><div class="section-title">Explorar por zona</div><div class="section-line"></div></div>
+    </div>
+    <div class="zonas-grid">
+      <div class="prop-card zona-card zona-1">
+        <div class="zona-overlay"></div>
+        <div class="zona-info"><div class="zona-name">Heredia</div><div class="zona-count">42 propiedades</div></div>
+      </div>
+      <div class="prop-card zona-card zona-2">
+        <div class="zona-overlay"></div>
+        <div class="zona-info"><div class="zona-name">San José</div><div class="zona-count">61 propiedades</div></div>
+      </div>
+      <div class="prop-card zona-card zona-3">
+        <div class="zona-overlay"></div>
+        <div class="zona-info"><div class="zona-name">Alajuela</div><div class="zona-count">28 propiedades</div></div>
+      </div>
+      <div class="prop-card zona-card zona-4">
+        <div class="zona-overlay"></div>
+        <div class="zona-info"><div class="zona-name">Cartago</div><div class="zona-count">17 propiedades</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="background: var(--color-background-secondary);">
+    <div class="section-header">
+      <div><div class="section-title">Nuestros servicios</div><div class="section-line"></div></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-home-search" aria-hidden="true"></i></div>
+        <div class="service-title">Búsqueda personalizada</div>
+        <div class="service-desc">Te ayudamos a encontrar la propiedad que se adapta a tu presupuesto, necesidades y estilo de vida.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-file-certificate" aria-hidden="true"></i></div>
+        <div class="service-title">Asesoría legal y notarial</div>
+        <div class="service-desc">Gestionamos escrituras, planos y todos los trámites del Registro Nacional con total seguridad jurídica.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+        <div class="service-title">Valoración de propiedades</div>
+        <div class="service-desc">Análisis de mercado y avalúo profesional para que vendas o compres al precio justo.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-section">
+    <div class="contact-left">
+      <div class="ct-title">¿Listo para dar el siguiente paso?</div>
+      <div class="ct-sub">Nuestros asesores están disponibles para ayudarte</div>
+      <div class="contact-item"><i class="ti ti-phone" aria-hidden="true"></i><span>+506 2234-5678</span></div>
+      <div class="contact-item"><i class="ti ti-mail" aria-hidden="true"></i><span>info@grupoaureo.cr</span></div>
+      <div class="contact-item"><i class="ti ti-map-pin" aria-hidden="true"></i><span>Heredia Centro, frente al Banco Nacional</span></div>
+      <div class="contact-item"><i class="ti ti-clock" aria-hidden="true"></i><span>Lun–Vie 8:00–18:00 · Sáb 9:00–13:00</span></div>
+    </div>
+    <div class="contact-right">
+      <div class="form-row">
+        <input class="form-input" placeholder="Nombre completo" />
+        <input class="form-input" placeholder="Teléfono o correo" />
+      </div>
+      <select class="form-input" style="width:100%;margin-bottom:8px;background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);padding:9px 12px;border-radius:4px;font-family:'Lato',sans-serif;font-size:13px;">
+        <option style="color:#000">¿En qué podemos ayudarte?</option>
+        <option style="color:#000">Comprar una propiedad</option>
+        <option style="color:#000">Vender mi propiedad</option>
+        <option style="color:#000">Alquilar</option>
+        <option style="color:#000">Inversión</option>
+      </select>
+      <textarea class="form-textarea" placeholder="Cuéntanos más sobre lo que buscas..."></textarea>
+      <button class="form-submit">Enviar mensaje</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-logo">Grupo <span>Áureo</span> Bienes Raíces</div>
+    <div class="footer-text">© 2026 · Todos los derechos reservados · SUGEF Reg. 0842</div>
+  </div>
+
+</div>
